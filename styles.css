@@ -1,0 +1,184 @@
+:root {
+  --bg: #08111f;
+  --panel: rgba(10, 24, 43, 0.72);
+  --panel-border: rgba(166, 208, 255, 0.18);
+  --text: #edf6ff;
+  --muted: #94a9bf;
+  --accent: #8ef2ff;
+  --accent-strong: #35c7ff;
+  --shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background:
+    radial-gradient(circle at top, rgba(53, 199, 255, 0.18), transparent 35%),
+    linear-gradient(160deg, #030812 0%, #091528 50%, #02060d 100%);
+  color: var(--text);
+  font-family: "Segoe UI", "PingFang SC", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+}
+
+.app-shell {
+  width: min(1200px, calc(100vw - 32px));
+  margin: 0 auto;
+  padding: 32px 0 48px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.hero-copy,
+.preview-card,
+.stage {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+}
+
+.hero-copy {
+  padding: 32px;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: var(--accent);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(36px, 5vw, 64px);
+  line-height: 1.02;
+}
+
+.description {
+  max-width: 560px;
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+button {
+  border: 0;
+  border-radius: 999px;
+  padding: 14px 24px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  color: #03111d;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(53, 199, 255, 0.28);
+}
+
+button:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+#statusLabel {
+  color: var(--muted);
+}
+
+.preview-card {
+  position: relative;
+  min-height: 320px;
+  overflow: hidden;
+}
+
+#camera,
+#landmarkCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#camera {
+  object-fit: cover;
+  transform: scaleX(-1);
+  opacity: 0.92;
+}
+
+#landmarkCanvas {
+  pointer-events: none;
+}
+
+.stage {
+  position: relative;
+  margin-top: 24px;
+  min-height: 520px;
+  overflow: hidden;
+}
+
+#particleCanvas {
+  display: block;
+  width: 100%;
+  height: 520px;
+}
+
+.stage-copy {
+  position: absolute;
+  left: 24px;
+  bottom: 20px;
+  color: rgba(237, 246, 255, 0.78);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.stage-copy p {
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-copy {
+    padding: 24px;
+  }
+
+  .preview-card {
+    min-height: 280px;
+  }
+
+  .stage {
+    min-height: 420px;
+  }
+
+  #particleCanvas {
+    height: 420px;
+  }
+}

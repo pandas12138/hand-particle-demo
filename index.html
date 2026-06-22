@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>手势粒子小球</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Camera + Hand Tracking + Particle Motion</p>
+        <h1>手势控制粒子小球</h1>
+        <p class="description">
+          点击按钮启用摄像头后，页面会识别人手位置，并让粒子小球跟随掌心移动。
+        </p>
+        <div class="controls">
+          <button id="startButton" type="button">开启摄像头</button>
+          <span id="statusLabel">等待启动</span>
+        </div>
+      </div>
+      <div class="preview-card">
+        <video id="camera" playsinline muted></video>
+        <canvas id="landmarkCanvas"></canvas>
+      </div>
+    </section>
+
+    <section class="stage">
+      <canvas id="particleCanvas"></canvas>
+      <div class="stage-copy">
+        <p>抬起手掌并移动，粒子球会跟随。</p>
+        <p>建议使用最新版 Chrome 或 Edge，并通过本地服务器访问页面。</p>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
